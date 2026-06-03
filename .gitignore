@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+#TO BE COMMENTED OUT BEFORE LAST COMMIT
+data_set/
+plots/
