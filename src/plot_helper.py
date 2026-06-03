@@ -295,3 +295,116 @@ def plot_clean_and_reverb(clean_signal, reverb_signal, sr, out_name,
     if show:
         plt.show()
     plt.close(fig)
+
+
+def plot_kernel_usage_scatter(encoded_waveform, dictionary=None, kernel_file=None,
+                              plot_name="kernel_usage_scatter.png",
+                              output_path='../plots/kernel_usage', show=True):
+    """
+    Scatter plot: centroid frequency (y-axis) vs. kernel usage count (x-axis, size of marker).
+    """
+
+    os.makedirs(output_path, exist_ok=True)
+
+    # Count kernel usage
+    kernel_counts = {}
+    for dict_elem, amp, sample in encoded_waveform:
+        kernel_counts[dict_elem] = kernel_counts.get(dict_elem, 0) + 1
+
+    # Get all kernel indices (0-31) and their counts
+    all_indices = list(range(32))
+    counts = [kernel_counts.get(i, 0) for i in all_indices]
+
+    # Extract centroid frequencies for coloring (if dictionary available)
+    if dictionary is not None:
+        centroid_freqs = [dictionary[i].centroid_frequency for i in all_indices]
+        # Normalize frequencies to [0, 1] for colormap
+        freq_min, freq_max = min(centroid_freqs), max(centroid_freqs)
+        norm_freqs = [(f - freq_min) / (freq_max - freq_min) for f in centroid_freqs]
+        colors = plt.cm.viridis(norm_freqs)
+    else:
+        colors = 'steelblue'
+
+    # Create figure
+    fig, ax = plt.subplots(figsize=(14, 6))
+
+    # Bar plot
+    bars = ax.bar(all_indices, counts, color=colors, edgecolor='black', linewidth=0.5)
+
+    ax.set_xlabel("Kernel Index", fontsize=13, fontweight='bold')
+    ax.set_ylabel("Usage Count", fontsize=13, fontweight='bold')
+    ax.set_title("Kernel Usage in Encoding", fontsize=14, fontweight='bold')
+    ax.set_xticks(all_indices)
+    ax.grid(axis='y', linestyle='--', alpha=0.5)
+    ax.set_ylim(0, 150)
+
+    # Add colorbar if dictionary available
+    if dictionary is not None:
+        sm = plt.cm.ScalarMappable(cmap=plt.cm.viridis,
+                                   norm=plt.Normalize(vmin=min(centroid_freqs),
+                                                      vmax=max(centroid_freqs)))
+        sm.set_array([])
+        cbar = plt.colorbar(sm, ax=ax)
+        cbar.set_label("Centroid Frequency [Hz]", fontsize=11)
+
+    plt.tight_layout()
+
+    fig.savefig(os.path.join(output_path, plot_name), dpi=300, bbox_inches='tight')
+    print(f"Kernel usage plot saved to {os.path.join(output_path, plot_name)}")
+    if show:
+        plt.show()
+    plt.close(fig)
+
+    # Compute stats
+    total_activations = sum(counts)
+    unique_kernels = sum(1 for c in counts if c > 0)
+
+    stats = {
+        'total_activations': total_activations,
+        'unique_kernels_used': unique_kernels,
+        'usage_counts': dict(kernel_counts)
+    }
+
+    print(f"\n=== Kernel Usage Statistics ===")
+    print(f"Total activations: {total_activations}")
+    print(f"Unique kernels used: {unique_kernels}/32")
+    print(f"Kernel usage breakdown: {kernel_counts}")
+
+    return stats
+
+
+def plot_dictionary_elements(dictionary, title=None, show=True, sample_rate=None):
+    if len(dictionary) <= 32:
+        fig, axes = plt.subplots(4, 8, figsize=(12, 6))
+        plt.subplots_adjust(wspace=0.3, hspace=0.3)
+    elif len(dictionary) <= 64:
+        fig, axes = plt.subplots(8, 8, figsize=(12, 6))
+        plt.subplots_adjust(wspace=0.3, hspace=0.3)
+    elif len(dictionary) <= 80:
+        fig, axes = plt.subplots(10, 8, figsize=(12, 6))
+        plt.subplots_adjust(wspace=0.3, hspace=0.3)
+    else:
+        fig, axes = plt.subplots(16, 8, figsize=(12, 6))
+        plt.subplots_adjust(wspace=0.3, hspace=0.3)
+
+    for i, ax in enumerate(axes.flat):
+        if i < len(dictionary):
+            kernel = dictionary[i].kernel
+            ax.plot(kernel)
+
+            # Add some text indicating the length of the kernel
+            kernel_length = len(kernel)
+            if sample_rate is not None:
+                kernel_duration = 1000 * kernel_length / sample_rate
+                ax.text(0.5, 0.9, f"{kernel_duration:.2f} ms", fontsize=8, color='red', transform=ax.transAxes)
+            else:
+                ax.text(0.5, 0.9, f"{kernel_length} samples", fontsize=8, color='red', transform=ax.transAxes)
+
+        ax.axis('off')  # Remove axis labels and ticks
+
+    plt.tight_layout()
+    if title is not None:
+        fig.suptitle(title, fontsize=12, y=1.02)
+    if show:
+        plt.show()
+    return

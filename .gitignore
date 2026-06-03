@@ -4,5 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 
 #TO BE COMMENTED OUT BEFORE LAST COMMIT
-.data_set/
-.plots/
+data_set/
+plots/

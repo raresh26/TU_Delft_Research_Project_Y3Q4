@@ -15,6 +15,8 @@ def reconstruct_clean_speech(CLEAN_SPEECH_PATH='../data_set/clean_MS_SNSD',
                              STOP_CONDITION = 0.1):
 
     kernel_dictionary = sm.create_dictionary_from_JLD2(KERNELS_PATH)
+    plot_helper.plot_dictionary_elements(kernel_dictionary, sample_rate=16000)
+
     print(f"Loaded {len(kernel_dictionary)} kernels from JLD2 file.")
     os.makedirs(RECONSTRUCTED_CLEAN_SPEECH_PATH, exist_ok=True)
 
@@ -45,7 +47,9 @@ def reconstruct_clean_speech(CLEAN_SPEECH_PATH='../data_set/clean_MS_SNSD',
         plot_name = f"Encoding of {new_name.replace(".wav", "", 1)}.png"
         plot_helper.plot_encoding(audio, sr, encoded_audio, plot_name=plot_name, x_reconstructed=reconstructed_audio,
                                   dictionary = kernel_dictionary, poster=True, output_path='../plots/clean_MS_SNSD')
-
+        stats = plot_helper.plot_kernel_usage_scatter(encoded_audio, kernel_dictionary, plot_name=f"Kernel usage for {new_name.replace('.wav', '', 1)}.png",)
+        print(f"Total activations: {stats['total_activations']}")
+        print(f"Unique kernels: {stats['unique_kernels_used']}")
 
 reconstruct_clean_speech()
 

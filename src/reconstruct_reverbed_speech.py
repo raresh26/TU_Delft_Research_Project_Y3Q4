@@ -45,4 +45,8 @@ def reconstruct_reverbed_speech(REVERBED_SPEECH_PATH = '../data_set/reverberant_
         plot_helper.plot_encoding(audio, sr, encoded_audio, plot_name=plot_name, x_reconstructed=reconstructed_audio,
                                   dictionary = kernel_dictionary, poster=True, output_path='../plots/reverbed_MS_SNSD')
 
+        stats = plot_helper.plot_kernel_usage_scatter(encoded_audio, kernel_dictionary,
+                                                      plot_name=f"Kernel usage for {new_name.replace('.wav', '', 1)}.png", )
+        print(f"Total activations: {stats['total_activations']}")
+        print(f"Unique kernels: {stats['unique_kernels_used']}")
 reconstruct_reverbed_speech()
