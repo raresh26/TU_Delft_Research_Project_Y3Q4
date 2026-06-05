@@ -6,3 +6,5 @@ __pycache__/
 #TO BE COMMENTED OUT BEFORE LAST COMMIT
 data_set/
 plots/
+paths/
+csv_files/
