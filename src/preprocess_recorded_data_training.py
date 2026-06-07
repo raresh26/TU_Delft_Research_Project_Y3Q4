@@ -37,11 +37,11 @@ from scipy.signal import correlate, correlation_lags, resample_poly
 # CONFIGURATION — CHANGE THESE
 # ============================================================
 
-METADATA_CSV = "csv_files/natural_reverb_train_subset.csv" #CSV obtained from process_csv_recordings.py
 
-OUTPUT_DIR = "data_set/reverb_preprocessed_train_subset"
 
-OUTPUT_TSV = "reverb_preprocessed_train_subset.tsv"
+METADATA_CSV = "../csv_files/rq1_training/natural_reverb_train_matched_1000_one_per_utterance.csv"  #CSV obtained from process_csv_recordings.py
+OUTPUT_DIR = "../data_set/TRAIN_reverb_preprocessed_matched_1000"
+OUTPUT_TSV = "../csv_files/rq1_training/reverb_train_matched_1000.tsv"
 
 TARGET_FS = 16000
 PRE_MARGIN_SEC = 0.10
@@ -325,3 +325,10 @@ def main():
 
 
 main()
+
+df = pd.read_csv("../csv_files/rq1_training/reverb_train_matched_1000.tsv", sep="\t")
+
+print(len(df))
+print(df["path_wav"].map(lambda p: Path(p).exists()).value_counts())
+print(df["duration_sec"].describe())
+print(df[["clean_path", "recorded_path", "path_wav", "duration_sec"]].head())

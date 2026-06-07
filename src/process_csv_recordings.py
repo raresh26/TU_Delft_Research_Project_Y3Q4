@@ -3,6 +3,15 @@ import pandas as pd
 
 
 
+"""Process and expand an the original recording CSV into per-microphone 
+metadata and create train/test splits. 
+Reads an input CSV (expects columns: clean_path, recorded_path, playback_channel), 
+optionally rewrites clean file paths, determines TRAIN/TEST from the clean path, 
+and converts each 4-channel recording entry into four single-microphone rows 
+using configured reverberant dataset roots and mic/speaker coordinates. 
+Writes an expanded CSV, separate TRAIN/TEST CSVs, prints summary and 
+missing-file examples, and (at the end) creates a balanced sampled 
+subset CSV for quick experiments. Configure paths at the top of the file."""
 # ============================================================
 # CONFIGURATION — CHANGE THESE PATHS
 # ============================================================
@@ -247,8 +256,8 @@ def expand_recording_log():
 #Create smaller training subset for quick experiments
 ###########################################
 
-INPUT_CSV = Path("../csv_files/natural_reverb_train_metadata.csv")
-OUTPUT_CSV = Path("../csv_files/natural_reverb_train_subset.csv")
+INPUT_CSV = Path("../csv_files/recordings_csv/natural_reverb_train_metadata.csv")
+OUTPUT_CSV = Path("../csv_files/recordings_csv/natural_reverb_train_subset.csv")
 
 N_PER_GROUP = 600  # start small first
 

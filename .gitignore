@@ -8,3 +8,4 @@ data_set/
 plots/
 paths/
 csv_files/
+trained_kernels/
