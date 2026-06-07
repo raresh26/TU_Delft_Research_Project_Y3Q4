@@ -73,10 +73,3 @@ def apply_reverberation(READ_DIR = '../data_set/clean_MS_SNSD',
 
 
 apply_reverberation()
-
-# int main ()
-# int x;
-# cin >> x;
-# if(x<67)
-#     cout<<"uoua";
-# return 0;

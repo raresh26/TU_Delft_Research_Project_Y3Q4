@@ -9,7 +9,7 @@ import plot_helper
 
 
 def reconstruct_clean_speech(CLEAN_SPEECH_PATH='../data_set/clean_MS_SNSD',
-                             KERNELS_PATH = '../first_steps/kernels.jld2',
+                             KERNELS_PATH = '../trained_kernels/RQ1/Results_TIMIT_clean_matched_1000/kernels_it6000.jld2',
                              RECONSTRUCTED_CLEAN_SPEECH_PATH = '../data_set/reconstructed_clean_MS_SNSD/',
                              STOP_TYPE = "abs_amplitude",
                              STOP_CONDITION = 0.1):
