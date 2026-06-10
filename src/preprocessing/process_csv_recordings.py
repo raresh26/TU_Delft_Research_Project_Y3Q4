@@ -256,8 +256,8 @@ def expand_recording_log():
 #Create smaller training subset for quick experiments
 ###########################################
 
-INPUT_CSV = Path("../csv_files/recordings_csv/natural_reverb_train_metadata.csv")
-OUTPUT_CSV = Path("../csv_files/recordings_csv/natural_reverb_train_subset.csv")
+INPUT_CSV = Path("../../csv_files/recordings_csv/natural_reverb_train_metadata.csv")
+OUTPUT_CSV = Path("../../csv_files/recordings_csv/natural_reverb_train_subset.csv")
 
 N_PER_GROUP = 600  # start small first
 
