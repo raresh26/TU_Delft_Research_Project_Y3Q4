@@ -16,14 +16,14 @@ from rp_efficient_auditory_coding_reverberation.first_steps import setup_methods
 FS = 16000
 
 CLEAN_KERNELS_PATH = Path(
-    "../trained_kernels/RQ1/Results_TIMIT_clean_matched_1000/kernels_it6000.jld2"
+    "../../trained_kernels/RQ1/Results_TIMIT_clean_matched_1000/kernels_it6000.jld2"
 )
 
 REVERB_KERNELS_PATH = Path(
-    "../trained_kernels/RQ1/Results_TIMIT_reverb_matched_1000/kernels_it6000.jld2"
+    "../../trained_kernels/RQ1/Results_TIMIT_reverb_matched_1000/kernels_it6000.jld2"
 )
 
-OUTPUT_DIR = Path("../plots/rq1_kernel_comparison_matched_test")
+OUTPUT_DIR = Path("../../plots/rq1_kernel_comparison_matched_test")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -283,14 +283,14 @@ def main():
     plot_dictionary_grid(
         D_clean,
         title="Clean-trained auditory kernels",
-        output_path="../plots/rq1_kernel_comparison_matched_test/dictionary_clean.png",
+        output_path="../../plots/rq1_kernel_comparison_matched_test/dictionary_clean.png",
         fs=FS,
     )
 
     plot_dictionary_grid(
         D_reverb,
         title="Reverberation-trained auditory kernels",
-        output_path="../plots/rq1_kernel_comparison_matched_test/dictionary_reverb.png",
+        output_path="../../plots/rq1_kernel_comparison_matched_test/dictionary_reverb.png",
         fs=FS,
     )
 

@@ -39,9 +39,9 @@ from scipy.signal import correlate, correlation_lags, resample_poly
 
 
 
-METADATA_CSV = "../csv_files/rq1_training/natural_reverb_train_matched_1000_one_per_utterance.csv"  #CSV obtained from process_csv_recordings.py
-OUTPUT_DIR = "../data_set/TRAIN_reverb_preprocessed_matched_1000"
-OUTPUT_TSV = "../csv_files/rq1_training/reverb_train_matched_1000.tsv"
+METADATA_CSV = "../../csv_files/rq2_test/rq2_natural_reverb_test_100.csv"
+OUTPUT_DIR = "../../data_set/RQ2_natural_reverb_TEST_100_preprocessed"
+OUTPUT_TSV = "../../csv_files/rq2_test/rq2_natural_reverb_test_100_preprocessed.tsv"
 
 TARGET_FS = 16000
 PRE_MARGIN_SEC = 0.10
@@ -306,6 +306,8 @@ def preprocess_metadata(
         rows.append(output_row)
 
     output_df = pd.DataFrame(rows)
+    output_tsv = Path(output_tsv)
+    output_tsv.parent.mkdir(parents=True, exist_ok=True)
     output_df.to_csv(output_tsv, sep="\t", index=False)
 
     print(f"Saved processed audio to: {output_dir}")
@@ -323,12 +325,16 @@ def main():
         tail_sec=TAIL_SEC,
     )
 
+    df = pd.read_csv(OUTPUT_TSV, sep="\t")
+
+    print("\nCheck output TSV:")
+    print("Number of processed files:", len(df))
+    print("\nPath existence:")
+    print(df["path_wav"].map(lambda p: Path(p).exists()).value_counts())
+    print("\nDuration statistics:")
+    print(df["duration_sec"].describe())
+    print("\nExample rows:")
+    print(df[["clean_path", "recorded_path", "path_wav", "duration_sec"]].head())
+
 
 main()
-
-df = pd.read_csv("../csv_files/rq1_training/reverb_train_matched_1000.tsv", sep="\t")
-
-print(len(df))
-print(df["path_wav"].map(lambda p: Path(p).exists()).value_counts())
-print(df["duration_sec"].describe())
-print(df[["clean_path", "recorded_path", "path_wav", "duration_sec"]].head())

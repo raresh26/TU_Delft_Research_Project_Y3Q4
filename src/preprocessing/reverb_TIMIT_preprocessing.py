@@ -2,7 +2,7 @@ import soundfile as sf
 import librosa
 import os
 import numpy as np
-import plot_helper
+from rp_efficient_auditory_coding_reverberation.src import plot_helper
 import matplotlib.pyplot as plt
 
 """
@@ -81,7 +81,7 @@ def resample_timit_recordings(file_list, output_dir, target_sr=16000):
 
 
 # Usage:
-file_list_path = "../paths/Train_Lab_Recordings_Paths_TIMIT.txt"
+file_list_path = "../../paths/Train_Lab_Recordings_Paths_TIMIT.txt"
 output_directory = "../data_set/TRAIN_reverbed_TIMIT_16khz"
 
 resample_timit_recordings(file_list_path, output_directory, target_sr=16000)
