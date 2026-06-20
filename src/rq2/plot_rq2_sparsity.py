@@ -89,7 +89,7 @@ def plot_rq2_sparsity(
     ]
 
     fig, ax = plt.subplots(figsize=(7.0, 4.0))
-    ax.boxplot(data, tick_labels=existing_order, showfliers=False)
+    ax.boxplot(data, labels=existing_order, showfliers=False)
     ax.set_ylabel("Activations per second")
     ax.set_title("RQ2: Sparsity under fixed Matching Pursuit settings")
     ax.grid(axis="y", linestyle="--", alpha=0.5)
@@ -110,10 +110,8 @@ def plot_rq2_sparsity(
     print(f"Saved boxplot to: {boxplot_pdf_path}")
 
     # ============================================================
-    # Scatter: SRR vs activations/sec
+    # Scatter plots: SRR vs activations/sec, split by input condition
     # ============================================================
-
-    fig, ax = plt.subplots(figsize=(6.0, 4.0))
 
     markers = {
         r"Clean + $D_{\mathrm{clean}}$": "o",
@@ -131,40 +129,88 @@ def plot_rq2_sparsity(
         r"Reverb + $D_{\mathrm{reverb}}$": "#CC79A7",
     }
 
-    for label in existing_order:
-        sub = df[df["condition_label"] == label]
+    # Use shared axis limits so the two plots are directly comparable.
+    x_min = df["activations_per_second"].min()
+    x_max = df["activations_per_second"].max()
+    y_min = df["srr_db"].min()
+    y_max = df["srr_db"].max()
 
-        ax.scatter(
-            sub["activations_per_second"],
-            sub["srr_db"],
-            alpha=0.65,
-            label=label,
-            s=30,
-            marker=markers[label],
-            color=colors[label],
-            edgecolors="black",
-            linewidths=0.35,
-        )
+    x_margin = 0.05 * (x_max - x_min)
+    y_margin = 0.08 * (y_max - y_min)
 
-    ax.set_xlabel("Activations per second")
-    ax.set_ylabel("SRR (dB)")
-    ax.set_title("SRR versus sparsity")
-    ax.grid(True, linestyle="--", alpha=0.4)
-    ax.legend(fontsize=8, frameon=True)
-    plt.tight_layout()
+    shared_xlim = (x_min - x_margin, x_max + x_margin)
+    shared_ylim = (y_min - y_margin, y_max + y_margin)
 
-    scatter_path = output_dir / "fig_rq2_srr_vs_activations.png"
-    fig.savefig(scatter_path, dpi=300, bbox_inches="tight")
+    def plot_srr_vs_activation_group(group_labels, title, filename_stem):
+        group_labels = [label for label in group_labels if label in set(df["condition_label"])]
 
-    scatter_pdf_path = output_dir / "fig_rq2_srr_vs_activations.pdf"
-    fig.savefig(scatter_pdf_path, bbox_inches="tight")
+        if len(group_labels) == 0:
+            print(f"No data found for {filename_stem}; skipping plot.")
+            return
 
-    if show_plots:
-        plt.show()
+        fig, ax = plt.subplots(figsize=(5.8, 4.0))
 
-    plt.close(fig)
-    print(f"Saved scatter plot to: {scatter_path}")
-    print(f"Saved scatter plot to: {scatter_pdf_path}")
+        for label in group_labels:
+            sub = df[df["condition_label"] == label]
+
+            ax.scatter(
+                sub["activations_per_second"],
+                sub["srr_db"],
+                alpha=0.70,
+                label=label,
+                s=34,
+                marker=markers[label],
+                color=colors[label],
+                edgecolors="black",
+                linewidths=0.35,
+            )
+
+        ax.set_xlabel("Activations per second", fontsize=11)
+        ax.set_ylabel("SRR (dB)", fontsize=11)
+        ax.set_title(title, fontsize=12)
+        ax.set_xlim(shared_xlim)
+        ax.set_ylim(shared_ylim)
+        ax.grid(True, linestyle="--", alpha=0.4)
+        ax.legend(fontsize=8, frameon=True)
+        ax.tick_params(axis="both", labelsize=10)
+
+        plt.tight_layout()
+
+        png_path = output_dir / f"{filename_stem}.png"
+        pdf_path = output_dir / f"{filename_stem}.pdf"
+
+        fig.savefig(png_path, dpi=300, bbox_inches="tight")
+        fig.savefig(pdf_path, bbox_inches="tight")
+
+        if show_plots:
+            plt.show()
+
+        plt.close(fig)
+
+        print(f"Saved scatter plot to: {png_path}")
+        print(f"Saved scatter plot to: {pdf_path}")
+
+    clean_group = [
+        r"Clean + $D_{\mathrm{clean}}$",
+        r"Clean + $D_{\mathrm{reverb}}$",
+    ]
+
+    reverb_group = [
+        r"Reverb + $D_{\mathrm{clean}}$",
+        r"Reverb + $D_{\mathrm{reverb}}$",
+    ]
+
+    plot_srr_vs_activation_group(
+        group_labels=clean_group,
+        title="RQ2: SRR versus sparsity for clean speech",
+        filename_stem="fig_rq2_srr_vs_activations_clean_input",
+    )
+
+    plot_srr_vs_activation_group(
+        group_labels=reverb_group,
+        title="RQ2: SRR versus sparsity for reverberant speech",
+        filename_stem="fig_rq2_srr_vs_activations_reverb_input",
+    )
 
     # ============================================================
     # LaTeX table helper
@@ -211,11 +257,11 @@ def plot_rq2_sparsity(
 
 
 def main(
-    run_name="5",
+    run_name="100_normal_mp_amp01",
     show_plots=False,
 ):
     results_csv = f"../../csv_files/rq2_results/rq2_sparsity_results_{run_name}.csv"
-    output_dir = f"../../plots/rq2_{run_name}"
+    output_dir = f"../../plots/rq2_test_{run_name}"
 
     plot_rq2_sparsity(
         results_csv=results_csv,
