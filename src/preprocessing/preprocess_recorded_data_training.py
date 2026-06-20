@@ -39,9 +39,9 @@ from scipy.signal import correlate, correlation_lags, resample_poly
 
 
 
-METADATA_CSV = "../../csv_files/rq2_test/rq2_natural_reverb_test_100.csv"
-OUTPUT_DIR = "../../data_set/RQ2_natural_reverb_TEST_100_preprocessed"
-OUTPUT_TSV = "../../csv_files/rq2_test/rq2_natural_reverb_test_100_preprocessed.tsv"
+METADATA_CSV = "../../csv_files/rq3_subjective/rq3_subjective_reverb_16.csv"
+OUTPUT_DIR = "../../data_set/RQ3_subjective_natural_reverb_16_preprocessed"
+OUTPUT_TSV = "../../csv_files/rq3_subjective/rq3_subjective_reverb_16_preprocessed.tsv"
 
 TARGET_FS = 16000
 PRE_MARGIN_SEC = 0.10
