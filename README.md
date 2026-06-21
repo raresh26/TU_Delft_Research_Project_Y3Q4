@@ -1,93 +1,181 @@
-# RP_Efficient_Auditory_Coding_Reverberation
+# Efficient Auditory Coding Under Reverberation
 
+This repository contains the code used for a TU Delft CSE3000 Research Project on how reverberation affects sparse auditory-kernel representations of speech.
 
+The project compares auditory dictionaries trained on clean TIMIT speech with dictionaries trained on naturally reverberant TIMIT recordings. The experiments investigate whether reverberation changes the learned kernel structure, whether reverberant speech requires less sparse reconstructions, and whether reverberation-trained kernels improve reconstruction quality.
 
-## Getting started
+## Project overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The project is organized around three research questions:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- **RQ1:** How do auditory kernels trained on clean speech differ from kernels trained on naturally reverberant speech?
+- **RQ2:** How does reverberation affect the number of Matching Pursuit activations required to reconstruct speech?
+- **RQ3:** How do clean-trained and reverberation-trained kernels differ in objective and subjective reconstruction quality?
 
-## Add your files
+The sparse representation is based on auditory kernels and Matching Pursuit. A speech signal is reconstructed as a sum of shifted and scaled kernels. The number of selected kernel activations is used as a sparsity measure, while reconstruction quality is evaluated using SRR, STOI, PESQ, and subjective WebMUSHRA-style listening ratings.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+The following directories are intentionally excluded from version control:
 
+```text
+.venv/
+data_set/
+csv_files/
+plots/
+trained_kernels/
 ```
-cd existing_repo
-git remote add origin https://gitlab.ewi.tudelft.nl/rpatrut/rp_efficient_auditory_coding_reverberation.git
-git branch -M main
-git push -uf origin main
+
+These folders contain local environments, datasets, generated metadata, reconstructed audio, trained dictionaries, plots, and intermediate or final result files.
+
+## Data availability
+
+The raw datasets and generated audio files are not included in the repository.
+
+In particular:
+
+- **TIMIT** is not included because it is a licensed corpus.
+- **Naturally reverberant recordings** are not included because they are derived from TIMIT utterances.
+- **Artificially reverberant audio**, **reconstructed audio**, and **subjective listening-test audio** are generated locally and are not tracked.
+- **Trained kernels** are stored as `.jld2` files under `trained_kernels/` and are excluded from Git.
+- **CSV outputs** and **plots** are generated locally under `csv_files/` and `plots/`.
+
+To reproduce the experiments, the expected local data folders and path lists must be recreated manually.
+
+## Main pipeline
+
+The repository is not a single-command pipeline. The experiments are organized by research question.
+
+### Preprocessing
+
+The preprocessing scripts prepare clean and recorded speech metadata and align/crop recorded reverberant utterances.
+
+Relevant scripts:
+
+| Script | Purpose |
+| --- | --- |
+| `src/preprocessing/reverb_TIMIT_preprocessing.py` | Resamples TIMIT recordings to the target sampling rate. |
+| `src/preprocessing/preprocess_recorded_data_training.py` | Aligns recorded reverberant speech to clean utterances, crops the active speech region, keeps the reverberant tail, removes DC offset, and peak-normalizes the result. |
+| `src/preprocessing/process_csv_recordings.py` | Helper script for processing recording metadata CSV files. |
+| `create_matched_training_subset.py` | Creates a matched clean/reverberant training subset, for example one clean utterance matched to a corresponding naturally reverberant recording. |
+
+### RQ1: Learned dictionary comparison
+
+RQ1 compares clean-trained and reverberation-trained dictionaries in terms of kernel duration, spectral centroid, spectral spread, and waveform similarity.
+
+
+Expected inputs:
+
+- clean-trained `.jld2` dictionary;
+- reverberation-trained `.jld2` dictionary.
+
+Typical outputs:
+
+- dictionary visualizations;
+- kernel duration histogram;
+- spectral centroid/spread scatter plot;
+- dictionary similarity heatmap;
+- CSV summaries of kernel features and dictionary similarities.
+
+### RQ2: Sparsity under reverberation
+
+RQ2 evaluates how many Matching Pursuit activations are needed to reconstruct clean and naturally reverberant speech.
+
+The RQ2 reconstruction conditions are:
+
+- clean input reconstructed with `D_clean`;
+- clean input reconstructed with `D_reverb`;
+- naturally reverberant input reconstructed with `D_clean`;
+- naturally reverberant input reconstructed with `D_reverb`.
+
+Typical outputs:
+
+- reconstruction CSV files;
+- activation-rate statistics;
+- SRR statistics;
+- activation-rate boxplots;
+- SRR-versus-activation-rate plots.
+
+### RQ3: Objective reconstruction quality
+
+RQ3 objective evaluation compares reconstruction quality across clean, naturally reverberant, and artificially reverberant speech.
+
+
+Metrics:
+
+- **SRR:** signal-to-residual ratio, measuring waveform reconstruction fidelity;
+- **STOI:** objective intelligibility estimate relative to clean speech;
+- **PESQ:** objective perceptual speech quality estimate relative to clean speech.
+
+Typical outputs:
+
+- reconstructed audio;
+- reconstruction result CSV files;
+- SRR/STOI/PESQ metric summaries;
+- objective metric plots.
+
+### RQ3: Subjective listening-test material and analysis
+
+Typical outputs:
+
+- loudness-normalized listening-test audio;
+- listening-set index CSV;
+- participant-level summary tables;
+- subjective rating plots;
+- planned pairwise statistical comparisons.
+
+## Generated outputs
+
+The main generated outputs are written to folders excluded from Git:
+
+```text
+csv_files/
+plots/
+data_set/
+trained_kernels/
 ```
 
-## Integrate with your tools
+Typical generated files include:
 
-* [Set up project integrations](https://gitlab.ewi.tudelft.nl/rpatrut/rp_efficient_auditory_coding_reverberation/-/settings/integrations)
+- manifests for RQ2 and RQ3;
+- reconstruction result CSV files;
+- objective metric CSV files;
+- subjective rating summaries;
+- reconstructed audio files;
+- figures used in the report and poster.
 
-## Collaborate with your team
+## Reproducibility notes
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+To reproduce the full project, the following local resources are required:
 
-## Test and Deploy
+1. A local copy of the TIMIT corpus.
+2. Metadata linking clean TIMIT utterances to naturally reverberant recordings.
+3. Trained clean and reverberation dictionaries stored as `.jld2` files.
+4. Locally generated CSV manifests and output folders.
+5. For subjective evaluation, the WebMUSHRA result CSV file.
 
-Use the built-in continuous integration in GitLab.
+The scripts use fixed random seeds where relevant, for example when selecting subsets or training with matched settings. However, because the datasets and trained kernels are not included in the repository, the repository should be understood as containing the analysis and experiment code rather than a fully self-contained reproducibility package.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+## Notes on trained dictionaries
 
-***
+The experiments use two types of dictionaries:
 
-# Editing this README
+- `D_clean`: trained on clean TIMIT speech;
+- `D_reverb`: trained on naturally reverberant TIMIT speech.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+For RQ1 and RQ2, a matched 1000-utterance dictionary pair was used. For RQ3, a larger dictionary pair trained on approximately 4500 clean and 4500 naturally reverberant utterances was used.
 
-## Suggestions for a good README
+## Responsible use and data handling
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Because the project uses TIMIT and TIMIT-derived recordings, the raw speech data and generated audio are not redistributed in this repository. The repository is intended to document the code and analysis pipeline while avoiding redistribution of licensed or derived speech material.
 
-## Name
-Choose a self-explaining name for your project.
+The subjective listening-test scripts are intended for research use. Listening-test outputs should be handled according to the consent procedure and data-management rules used for the project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Author
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Andrei-Rares Patrut  
+BSc Computer Science and Engineering  
+Delft University of Technology  
+CSE3000 Research Project
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Acknowledgements
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project builds on the auditory-kernel framework provided by de Groot and on the sparse auditory coding framework inspired by Smith and Lewicki. The experiments use TIMIT speech material and Matching Pursuit-based sparse reconstruction.
