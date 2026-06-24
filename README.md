@@ -186,6 +186,6 @@ If you use this repository, please cite it as:
   title        = {Efficient Auditory Coding Under Reverberation: Effects of Reverberation on Sparse Auditory Kernels Reconstructions of Speech},
   month        = {June},
   year         = {2026},
-  url          = {https://gitlab.tudelft.nl/your-username/rp_efficient_auditory_coding_reverberation},
+  url          = {https://github.com/raresh26/TU_Delft_Research_Project_Y3Q4},
   note         = {Research project code repository for sparse auditory-kernel analysis of clean and reverberant speech}
 }
