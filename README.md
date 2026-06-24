@@ -1,6 +1,6 @@
 # Efficient Auditory Coding Under Reverberation
 
-This repository contains the code used for a TU Delft CSE3000 Research Project on how reverberation affects sparse auditory-kernel representations of speech.
+This repository contains the code used for [TU Delft CSE3000 Research Project](https://github.com/TU-Delft-CSE/Research-Project?tab=readme-ov-file) - Efficient Auditory Coding Under Reverberation.
 
 The project compares auditory dictionaries trained on clean TIMIT speech with dictionaries trained on naturally reverberant TIMIT recordings. The experiments investigate whether reverberation changes the learned kernel structure, whether reverberant speech requires less sparse reconstructions, and whether reverberation-trained kernels improve reconstruction quality.
 
@@ -176,6 +176,16 @@ BSc Computer Science and Engineering
 Delft University of Technology  
 CSE3000 Research Project
 
-## Acknowledgements
+## Citation
 
-This project builds on the auditory-kernel framework provided by de Groot and on the sparse auditory coding framework inspired by Smith and Lewicki. The experiments use TIMIT speech material and Matching Pursuit-based sparse reconstruction.
+If you use this repository, please cite it as:
+
+```bibtex
+@software{patrut_reverberation_auditory_kernels_2026,
+  author       = {Patrut, Andrei-Rares},
+  title        = {Efficient Auditory Coding Under Reverberation: Effects of Reverberation on Sparse Auditory Kernels Reconstructions of Speech},
+  month        = {June},
+  year         = {2026},
+  url          = {https://gitlab.tudelft.nl/your-username/rp_efficient_auditory_coding_reverberation},
+  note         = {Research project code repository for sparse auditory-kernel analysis of clean and reverberant speech}
+}

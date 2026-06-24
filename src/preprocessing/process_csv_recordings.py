@@ -33,15 +33,15 @@ OUT_TEST_CSV = Path("natural_reverb_test_metadata.csv")
 
 
 # Example:
-OLD_CLEAN_ROOT = "/home/insy/Documents/rares/TIMIT"
-NEW_CLEAN_ROOT = Path("C:\\patrut\\TIMIT16kHz\\TIMIT16kHz")
+OLD_CLEAN_ROOT = "your_path"
+NEW_CLEAN_ROOT = Path("your_path")
 
 REVERB_TRAIN_ROOT = Path(
-    "C:/patrut/Project/rp_efficient_auditory_coding_reverberation/data_set/TRAIN_reverbed_TIMIT_16khz"
+    "path"
 )
 
 REVERB_TEST_ROOT = Path(
-    "C:/patrut/Project/rp_efficient_auditory_coding_reverberation/data_set/TEST_reverbed_TIMIT_16khz"
+    "path"
 )
 
 
