@@ -183,7 +183,7 @@ If you use this repository, please cite it as:
 ```bibtex
 @software{patrut_reverberation_auditory_kernels_2026,
   author       = {Patrut, Andrei-Rares},
-  title        = {Efficient Auditory Coding Under Reverberation: Effects of Reverberation on Sparse Auditory Kernels Reconstructions of Speech},
+  title        = {Efficient Auditory Coding Under Reverberation: Effects of Reverberation on Sparse Auditory Kernel Representations of Speech},
   month        = {June},
   year         = {2026},
   url          = {https://github.com/raresh26/TU_Delft_Research_Project_Y3Q4},
